@@ -1,3 +1,4 @@
+import React from "react";
 import { Github, Globe2, HeartHandshake, Mail, Sparkles } from "lucide-react";
 
 export default function Footer() {
