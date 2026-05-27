@@ -90,6 +90,8 @@ Password@123
 ## Core Features
 
 - Role-based auth for attendee, organiser, and admin
+- Improved profile menu with logout redirect to the home page
+- Shared navigation and footer components for cleaner judging/demo flow
 - Event creation with category, city, venue, banner, speakers, agenda, and ticket tiers
 - Browse events with search, category, city, and free/paid filters
 - Multi-ticket booking with payment-order endpoint

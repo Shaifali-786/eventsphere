@@ -1,12 +1,24 @@
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Bot, CalendarDays, LayoutDashboard, LogOut, Sparkles, Ticket } from "lucide-react";
+import { Bot, CalendarDays, ChevronDown, LayoutDashboard, LogOut, Sparkles, Ticket, UserRound } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 const navClass = ({ isActive }) => `nav-link ${isActive ? "active" : ""}`;
 
 export default function Navbar() {
   const { user, logout } = useAuth();
+
+  const handleLogout = () => {
+    logout();
+    window.location.href = "/";
+  };
+
+  const initials = user?.name
+    ?.split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
   return (
     <header className="topbar">
@@ -48,12 +60,26 @@ export default function Navbar() {
 
       <div className="auth-actions">
         {user ? (
-          <>
-            <span className="user-pill">{user.name}</span>
-            <button className="icon-button" onClick={logout} title="Log out">
-              <LogOut size={18} />
+          <div className="profile-menu">
+            <button className="profile-trigger" title="Open profile menu">
+              <span className="avatar">{initials || <UserRound size={18} />}</span>
+              <span className="profile-copy">
+                <strong>{user.name}</strong>
+                <small>{user.role}</small>
+              </span>
+              <ChevronDown size={16} />
             </button>
-          </>
+            <div className="profile-dropdown">
+              <Link to={user.role === "organiser" ? "/organizer" : user.role === "admin" ? "/admin" : "/my-tickets"}>
+                Dashboard
+              </Link>
+              {user.role === "attendee" && <Link to="/recommendations">AI recommendations</Link>}
+              <button onClick={handleLogout}>
+                <LogOut size={16} />
+                Logout
+              </button>
+            </div>
+          </div>
         ) : (
           <>
             <Link className="ghost-button" to="/login">
