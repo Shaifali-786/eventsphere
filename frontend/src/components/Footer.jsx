@@ -28,7 +28,7 @@ export default function Footer() {
         <div className="footer-column">
           <h3>Ramkrishna</h3>
           <p>Frontend, UI/UX, responsive pages, dashboard polish, and API integration.</p>
-          <a href="mailto:team.eventsphere@example.com">
+          <a href="mailto:shaifalisv786@gmail.com">
             <Mail size={16} />
             Team contact
           </a>
